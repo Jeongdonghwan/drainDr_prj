@@ -36,4 +36,11 @@
 
 ## 확인 필요 (사용자·업체)
 - 누수 탐지에 쓰는 장비 종류(확인되면 문장에 넣을 수 있음).
-- 오픈일, 깃 저장소 주소, 서치어드바이저·서치콘솔 코드.
+- 오픈일(임시 2026-12-03), 서치어드바이저·서치콘솔 코드, 도메인 DNS 연결.
+
+## 배포 (2026-11-30)
+- 저장소 https://github.com/Jeongdonghwan/drainDr_prj.git — main 푸시마다 + 매일 06:00 KST 에 GitHub Actions 가 빌드해 deploy 브랜치로 올린다. 로컬 전체 빌드는 하지 않는다(표본은 `OPEN_WAVE=1 npx next build`).
+- 서버 172.237.20.244, 폴더 `/var/www/draindoctor`. 갱신: `cd /var/www/draindoctor && git fetch -q origin deploy && git reset -q --hard origin/deploy` (crontab 매시).
+- 도메인 연결 전 미리보기: `http://172.237.20.244:8097` (nginx 에서 noindex, robots Disallow). 도메인 연결·HTTPS 뒤 미리보기 블록과 콘솔 포트 규칙은 지운다.
+- 오픈일 전에는 1차 묶음만 열린다(`lib/site.ts` OPEN_WAVE 최소 1). 글·Q&A 는 날짜가 된 것만.
+- 시안 비교 페이지 `/sian/`(noindex, 사이트맵 없음)이 같이 올라간다 — 시안이 정해지면 지운다.
