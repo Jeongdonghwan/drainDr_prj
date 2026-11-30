@@ -1,0 +1,23 @@
+# 배관닥터 원주 SEO 사이트 — 이어서 작업하는 Claude에게
+
+먼저 `SITE.md`를 읽는다. 키워드, 사실 근거, 디자인, 검수 기록, 확인 필요 항목이 거기 있다.
+
+## 현재 상태 (2026-11-30)
+- 원주 하수구·변기·싱크대·배수구·냄새·세척·교체·누수 키워드 8,949쪽(`keywords/원주설비_키워드.xlsx`, 사용자 확정). 4묶음으로 나눠 연다.
+- 도메인 draindoctor.co.kr (아직 서버 연결 전). 전화 010-2812-2091, 카카오톡 채널, 블로그 leesh3261.
+- 초안 단계: 1차 묶음(2,238쪽) 로컬 빌드와 check_all 통과. 깃 저장소·GitHub 자동 빌드·서버는 아직 없다.
+
+## 지킬 것
+- 대답은 한국어.
+- 사실은 `source/FACTS.md`(블로그에서 확인한 것)와 공공데이터(K-apt, 행정안전부)만. 가격·%·시간·경력·보증 숫자 금지. '24시간'·'A/S 1년'은 업체 확인 전에는 쓰지 않는다.
+- 누수 묶음: 블로그에 누수탐지·천장·아랫집·보일러 누수 작업 글이 없다. "증상을 듣고 가능한지부터 안내" 수준으로만 쓴다.
+- 현장 사진(`public/img`)은 평택 현장이라 지역을 적지 않는다. 직원·차량 이미지(`public/brand`)는 만든 이미지이고 사이트에 그렇게 적어 둔다. 폴더의 '고객리뷰 원고' txt 는 업체가 쓴 초안이라 후기로 싣지 않는다.
+- 사업장 주소는 '원주시 봉화서부로 26 (단계동)'까지만. 동·호수와 생년월일은 적지 않는다.
+- 형식 규칙은 스킬 `programmatic-seo`(composer-patterns §5-1~§5-4)·`site-launch` 그대로. 본문·title 을 바꾼 날은 `lib/site.ts` 의 `UPDATED` 를 올린다.
+- 다른 업체 프로젝트(bomnal_prj 등)와 문장·사진을 섞지 않는다. 공공데이터 원본만 `data/raw` 에 복사해 같이 쓴다.
+
+## 명령
+- 데이터: `python -I scripts/build_places.py && python -I scripts/build_pages.py`
+- 조합기 점검: `OPEN_WAVE=4 npx tsx scripts/x_check.ts` / 표본 읽기: `OPEN_WAVE=4 npx tsx scripts/sample.ts "원주 단계동 하수구막힘"`
+- 표본 빌드: `OPEN_WAVE=1 BUILD_DATE=2026-12-03 python -I scripts/make_og.py && OPEN_WAVE=1 BUILD_DATE=2026-12-03 npx next build && python -I scripts/postbuild.py out`
+- 전체 점검: `python -I ~/.claude/skills/site-launch/scripts/check_all.py C:/side_Prj/wonju_prj`
