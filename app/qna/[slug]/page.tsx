@@ -28,7 +28,7 @@ const Inline = ({ text }: { text: string }) => (
   <>{text.split(/(\[[^\]]+\]\([^)]+\))/g).map((t, i) => {
     const m = t.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (!m) return t;
-    return m[2].startsWith('/') && isLive(m[2]) ? <Link key={i} href={m[2]}>{m[1]}</Link> : m[1];
+    return m[2].startsWith('/') && isLive(m[2]) ? <Link key={i} href={m[2]} prefetch={false}>{m[1]}</Link> : m[1];
   })}</>
 );
 
