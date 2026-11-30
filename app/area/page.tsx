@@ -23,7 +23,7 @@ export default function AreaIndex() {
       <PhotoTop photo={pickPhoto('area')} className="page-hero">
         <nav className="crumbs" aria-label="경로"><Link href="/" prefetch={false}>홈</Link><span>/</span><span>지역·단지</span></nav>
         <h1 className="page-title">원주 지역·단지별 안내</h1>
-        <p className="page-lead">사업장은 원주시 단계동에 있고, 원주 동 지역과 읍·면 지역을 방문합니다. 지역을 고르면 동네와 아파트 단지별 안내가 나옵니다.</p>
+        <p className="page-lead">원주 동 지역과 읍·면 지역을 방문합니다. 지역을 고르면 동네와 아파트 단지별 안내가 나옵니다.</p>
       </PhotoTop>
       <section className="sec">
         <div className="wrap">
