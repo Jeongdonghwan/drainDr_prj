@@ -5,7 +5,7 @@
 ## 현재 상태 (2026-11-30)
 - 원주 하수구·변기·싱크대·배수구·냄새·세척·교체·누수 키워드 8,949쪽(`keywords/원주설비_키워드.xlsx`, 사용자 확정). 4묶음으로 나눠 연다.
 - 도메인 draindoctor.co.kr (2026-11-30 DNS 아직 없음 — 서버 172.237.20.244 로 A 레코드 연결 필요). 전화 010-2812-2091, 카카오톡 채널, 블로그 leesh3261.
-- (2026-11-30) 저장소 https://github.com/Jeongdonghwan/drainDr_prj.git 연결. main 에 푸시하면 GitHub Actions 가 빌드해 deploy 브랜치로 올린다(`scripts/deploy.sh`). 서버 폴더 `/var/www/draindoctor`, 도메인 전 미리보기는 8097 포트(noindex). 서버 명령은 SITE.md "배포".
+- (2026-11-30) 저장소 https://github.com/Jeongdonghwan/drainDr_prj.git 연결. main 에 푸시하면 GitHub Actions 가 빌드해 deploy 브랜치로 올린다(`scripts/deploy.sh`). 서버 폴더 `/var/www/draindoctor`, 도메인 전 미리보기는 8098 포트(noindex). 서버 명령은 SITE.md "배포".
 
 ## 지킬 것
 - 대답은 한국어.
