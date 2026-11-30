@@ -6,6 +6,7 @@ import { getPosts, postPath } from '../lib/blog';
 import { getQnas, qnaPath } from '../lib/qna';
 import { BRAND, BUSINESS, CONTACT, KAKAO, shareMeta, tel } from '../lib/site';
 import { faqJsonLd, itemListJsonLd } from '../lib/jsonld';
+import { HeroA } from '../components/Hero';
 import { Actions, CaseImg, IconArrow, IconChat, IconPhone, JsonLd, Svg, casesByTag } from '../components/Common';
 
 const HOME_TITLE = `${BRAND} | 원주 하수구막힘·변기막힘·싱크대막힘`;
@@ -80,27 +81,7 @@ export default function Home() {
     <main>
       <JsonLd data={[faqJsonLd(FAQ), itemListJsonLd(city.slice(0, 30).map((p) => ({ name: p.kw, path: pageEncodedPath(p) })))]} />
 
-      <section className="hx">
-        <div className="hx-bg"><img src="/brand/staff-sink-camera.webp" alt={`${BRAND} 홍보 이미지 - 싱크대 아래 배관에 내시경을 넣는 직원`} width={960} height={960} /></div>
-        <div className="wrap hx-grid">
-          <div>
-            <p className="hx-kw"><span>하수구막힘</span><span>변기막힘</span><span>싱크대막힘</span></p>
-            <h1><span>원주 하수구·변기·싱크대 막힘</span>{' '}<span className="hero-sub">원인부터 찾고 뚫습니다</span></h1>
-            <p className="hx-lead">{BRAND}는 내시경으로 배관 안을 확인한 뒤 관통기·석션·스케일링·고압세척 가운데 맞는 방법으로 작업합니다.</p>
-            <p className="hx-btns">
-              <a className="bt bt-fill" href={tel}><IconPhone /><span>전화 상담</span></a>
-              <a className="bt bt-line" href="#cost"><span>비용 안내 보기</span></a>
-            </p>
-          </div>
-          <div className="hx-panel">
-            <small>24시간 운영</small>
-            <a className="hx-num" href={tel}>{CONTACT.phone}</a>
-            <p>지금 막혔다면 <b>바로 전화</b> 주세요.<br />증상을 말씀하시면 방문 시간을 정합니다.</p>
-            <ul><li><Check />24시간 문의</li><li><Check />내시경 원인 확인</li><li><Check />석션·스케일링·고압세척</li><li><Check />작업 뒤 배수 확인</li></ul>
-            <a className="bt bt-kakao" href={KAKAO} target="_blank" rel="noopener noreferrer"><IconChat /><span>카카오톡 채널 상담</span></a>
-          </div>
-        </div>
-      </section>
+      <HeroA />
 
       <section className="sx sx-pale">
         <div className="wrap ev">
