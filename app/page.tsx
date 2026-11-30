@@ -31,6 +31,7 @@ const FAQ = [
   { q: '내시경은 꼭 넣어야 하나요?', a: '아닙니다. 원인이 분명하고 간단한 막힘까지 무조건 내시경을 넣는 것은 아닙니다. 눈으로 알기 어렵거나 다시 막히는 경우에 배관 안을 확인합니다.' },
   { q: '변기를 꼭 떼어 내야 하나요?', a: '대부분은 아닙니다. 휴지는 관통기로, 이물질은 석션으로 먼저 작업하고, 그래도 빠지지 않을 때만 변기를 떼어 냅니다.' },
   { q: '한 번 뚫으면 다시 안 막히나요?', a: '배관 기울기나 구조, 오래된 배관 상태에 따라 다시 막힐 수 있습니다. 작업하면서 본 배관 상태를 그대로 말씀드립니다.' },
+  { q: '밤이나 주말에도 문의할 수 있나요?', a: '할 수 있습니다. 24시간 운영하며 밤과 주말에도 전화와 카카오톡 채널로 문의를 받습니다. 방문 시간은 통화하면서 정합니다.' },
 ];
 
 const FLOW = [
@@ -64,7 +65,7 @@ export default function Home() {
               <small>전화 문의</small>
               <a className="dd-num" href={tel}>{CONTACT.phone}</a>
               <HeroCta />
-              <ul className="dd-ticks"><li>내시경으로 원인 확인</li><li>석션·스케일링·고압세척</li><li>작업 뒤 배수 확인</li></ul>
+              <ul className="dd-ticks"><li>내시경으로 원인 확인</li><li>24시간 운영</li><li>작업 뒤 배수 확인</li></ul>
             </div>
           </div>
           <div className="dd-ph"><img src="/brand/staff-van-thumbsup.webp" alt={`${BRAND} 홍보 이미지 - 차량 옆 내시경 장비와 직원`} width={960} height={960} /></div>
@@ -90,7 +91,11 @@ export default function Home() {
       <section className="sec sec-mist">
         <div className="wrap">
           <SectionHead no="02" title="하는 작업" sub="묶음마다 원인과 문의 전에 확인할 것을 적었습니다." />
-          <ol className="plist plist-etc plist-all" data-reveal>
+          <div className="ps-head">
+            <p>작업 {SVC_ORDER.length}가지 · 옆으로 넘겨 보세요</p>
+            <div className="ps-nav"><button type="button" data-scroll="-1" data-target="ps" aria-label="이전 작업"><IconArrow /></button><button type="button" data-scroll="1" data-target="ps" aria-label="다음 작업"><IconArrow /></button></div>
+          </div>
+          <ol className="pslide" id="ps">
             {SVC_ORDER.map((k) => { const p = svcLink(k); return (
               <li key={k}>
                 <Link href={`/service/${k}/`} prefetch={false}><b>{SVC[k].name}</b><span>{SVC[k].one}</span><em>{SVC[k].rooms}</em></Link>
@@ -140,34 +145,34 @@ export default function Home() {
       <section className="sec">
         <div className="wrap">
           <SectionHead no="05" title="지역·단지별 안내" sub={A ? `K-apt 기준 원주 아파트 단지 ${A.count}곳의 준공 연도와 세대 수를 함께 적었습니다.` : undefined} />
-          <div className="hubs" data-reveal>
-            <div>
-              <h3>동네별 하수구막힘</h3>
-              <ul>{dongs.filter((p) => !isEup(p.place)).slice(0, 22).map((p) => <li key={p.slug}><Link href={pagePath(p)} prefetch={false}>{p.kw}</Link></li>)}</ul>
-            </div>
-            <div>
-              <h3>읍·면별 하수구막힘</h3>
-              <ul>{dongs.filter((p) => isEup(p.place)).map((p) => <li key={p.slug}><Link href={pagePath(p)} prefetch={false}>{p.kw}</Link></li>)}</ul>
-            </div>
-            <div>
-              <h3>원주 작업별 안내</h3>
-              <ul>{city.slice(0, 20).map((p) => <li key={p.slug}><Link href={pagePath(p)} prefetch={false}>{p.kw}</Link></li>)}</ul>
-            </div>
+          <div className="acc" data-reveal>
+            <details open>
+              <summary><b>동 지역</b><small>{dongs.filter((p) => !isEup(p.place)).length}곳</small><i /></summary>
+              <p className="alinks">{dongs.filter((p) => !isEup(p.place)).map((p) => <Link key={p.slug} href={pagePath(p)} prefetch={false}>{p.kw}</Link>)}</p>
+            </details>
+            <details>
+              <summary><b>읍·면 지역</b><small>{dongs.filter((p) => isEup(p.place)).length}곳</small><i /></summary>
+              <p className="alinks">{dongs.filter((p) => isEup(p.place)).map((p) => <Link key={p.slug} href={pagePath(p)} prefetch={false}>{p.kw}</Link>)}</p>
+            </details>
+            <details>
+              <summary><b>원주 작업별</b><small>{city.length}가지</small><i /></summary>
+              <p className="alinks">{city.map((p) => <Link key={p.slug} href={pagePath(p)} prefetch={false}>{p.kw}</Link>)}</p>
+            </details>
           </div>
           <p className="more-line"><Link href="/area/" prefetch={false}>지역·단지 전체 보기<IconArrow /></Link></p>
         </div>
       </section>
 
       <section className="sec sec-mist" id="faq">
-        <div className="wrap">
-          <SectionHead no="06" title="자주 묻는 질문" />
-          <div className="faq">
+        <div className="wrap faq2">
+          <div className="faq2-side">
+            <SectionHead no="06" title="자주 묻는 질문" />
+            {qnas.length > 0 && <><p className="qline-h">질문별 자세한 답</p><ul className="qline">{qnas.map((x) => <li key={x.slug}><Link href={qnaPath(x)} prefetch={false}>{x.q}<IconArrow /></Link></li>)}</ul></>}
+            {posts.length > 0 && <><p className="qline-h">하수구·배관 궁금증 글</p><ul className="qline">{posts.map((x) => <li key={x.slug}><Link href={postPath(x)} prefetch={false}>{x.title}<IconArrow /></Link></li>)}</ul></>}
+          </div>
+          <div className="faq faq-line">
             {FAQ.map((f) => <details key={f.q} data-reveal><summary>{f.q}<i /></summary><p>{f.a}</p></details>)}
           </div>
-          {(qnas.length > 0 || posts.length > 0) && <div className="related home-qna">
-            {qnas.length > 0 && <div><h3>질문별 자세한 답</h3><ul>{qnas.map((x) => <li key={x.slug}><Link href={qnaPath(x)} prefetch={false}>{x.q}<IconArrow /></Link></li>)}</ul></div>}
-            {posts.length > 0 && <div><h3>하수구·배관 궁금증 글</h3><ul>{posts.map((x) => <li key={x.slug}><Link href={postPath(x)} prefetch={false}>{x.title}<IconArrow /></Link></li>)}</ul></div>}
-          </div>}
         </div>
       </section>
 

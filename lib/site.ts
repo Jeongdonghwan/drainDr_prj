@@ -1,6 +1,6 @@
 // 사이트 설정 — 연락처·도메인은 이 파일만 고치면 전 페이지에 반영된다.
 // 근거: 사용자가 준 사업자등록증(2026-06-29 발급), 전화·카카오톡 채널·블로그 주소(2026-11-30), source/FACTS.md(블로그 leesh3261).
-// 확인 필요(SITE.md): 영업시간, '24시간 운영'·'A/S 보증 1년'(블로그 광고 문구 — 업체 확인 전에는 쓰지 않는다).
+// 2026-11-30 사용자 확인: 24시간 운영(표기함), 누수 작업 함. 애프터서비스 안내는 사이트에 적지 않는다.
 
 export const SITE_URL = process.env.SITE_URL || 'https://draindoctor.co.kr'; // scripts/build_pages.py·data/drip.json 도 같은 값
 export const BRAND = '배관닥터';
@@ -11,7 +11,7 @@ export const KAKAO = 'https://pf.kakao.com/_MpANX/chat';
 
 export const CONTACT = {
   phone: '010-2812-2091',
-  hours: '전화·카카오톡 채널 문의',
+  hours: '24시간 운영 · 전화·카카오톡 채널 문의',
 };
 
 export const BUSINESS = {

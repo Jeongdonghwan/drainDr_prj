@@ -23,6 +23,7 @@ export const businessJsonLd = () => ({
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/og/home.jpg`,
   telephone: CONTACT.phone,
+  openingHours: 'Mo-Su 00:00-23:59',
   address: { '@type': 'PostalAddress', addressCountry: 'KR', addressRegion: '강원특별자치도', addressLocality: BUSINESS.locality, streetAddress: BUSINESS.streetAddress },
   sameAs: [BLOG, KAKAO],
   areaServed: ['원주시'],

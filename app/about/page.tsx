@@ -30,7 +30,7 @@ export default function About() {
           <h2>사업자 정보와 연락처</h2>
           <p className="prose-p">상호 {BUSINESS.name}(사업자등록 상호 {BUSINESS.legalName}) · 대표 {BUSINESS.owner} · 사업자등록번호 {BUSINESS.regNo} · {BUSINESS.type}</p>
           <p className="prose-p">사업장 {BUSINESS.region} {BUSINESS.streetAddress} ({BUSINESS.dong})</p>
-          <p className="prose-p">전화 <a href={tel}>{CONTACT.phone}</a> · <a href={KAKAO} target="_blank" rel="noopener noreferrer">카카오톡 채널</a> · <a href={BLOG} target="_blank" rel="noopener noreferrer">네이버 블로그</a> · <Link href="/cases/" prefetch={false}>작업 사진</Link> · <Link href="/qna/" prefetch={false}>자주 묻는 질문</Link></p>
+          <p className="prose-p">24시간 운영 · 전화 <a href={tel}>{CONTACT.phone}</a> · <a href={KAKAO} target="_blank" rel="noopener noreferrer">카카오톡 채널</a> · <a href={BLOG} target="_blank" rel="noopener noreferrer">네이버 블로그</a> · <Link href="/cases/" prefetch={false}>작업 사진</Link> · <Link href="/qna/" prefetch={false}>자주 묻는 질문</Link></p>
           <h2>이 사이트의 정보</h2>
           <p className="prose-p">지역·단지 안내에 적은 준공 연도와 세대 수는 K-apt 공동주택관리정보시스템 단지 기본정보(2026.10.26)와 행정안전부 주민등록 세대 통계(2026.09.30)에서 가져왔습니다. 금액은 원인 위치와 필요한 작업에 따라 달라 사이트에 적지 않았고, 현장을 확인한 뒤에 안내합니다. 직원과 차량이 나오는 이미지는 홍보용으로 만든 이미지이고, 작업 사진은 현장에서 찍은 것입니다.</p>
           <p className="x-updated">최종 수정 <time dateTime={UPDATED}>{UPDATED}</time></p>
