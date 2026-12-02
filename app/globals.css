@@ -516,7 +516,7 @@ p.center { margin: 32px 0 0; }
 .ray-rel { margin: 88px 0 80px; }
 @media (max-width: 760px) { .ray { padding: 48px 16px 8px; } .ray-faq, .ray-rel { margin-top: 64px; } .ray-shots { grid-template-columns: 1fr; } }
 
-/* ---------- 봄날애커튼 추가 ---------- */
+/* ---------- 추가 규칙 ---------- */
 h1, .sh h2, .page-title, .closing h2, .area-h { font-weight: 800; letter-spacing: -0.04em; }
 .sh-no { display: block; font-family: var(--mono); font-size: .8rem; letter-spacing: .12em; color: var(--sky); margin-bottom: 10px; }
 .sh-left { border-top: 1px solid var(--ink); padding-top: 22px; max-width: none; }
