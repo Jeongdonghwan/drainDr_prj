@@ -1,6 +1,8 @@
 // 본문 조합기 — 키워드 페이지 하나의 모든 문장을 만든다 (composer-patterns §5-1~§5-4 레이 구조).
-//   분류 줄 → h1(키워드+수식어) → 설명 한 문단 → "{키워드} 핵심 요약"(결론 + 정보 칸 4) → 번호 절 6개(한 문단 200~260자, 4개 h2 에 키워드)
+//   분류 줄 → h1(키워드+수식어) → 설명 한 문단 → "{키워드} 핵심 요약"(결론 + 정보 칸 4) → 번호 절 6개(이어지는 3~4문장, 2개 h2 에만 키워드)
 //   → "{키워드} 자주 묻는 질문"(4개) → 관련 링크
+// 자연스러운 문장 규칙(composer-patterns §5-6, 2026-12-03): 지역 이름은 설명·핵심 요약·지역 사실 절·질문에만. 나머지 문장은 원인·장비·작업 이야기만 한다.
+//   문단은 풀에 적어 둔 순서대로 이어진 3~4문장을 그대로 싣는다(섞어 붙이지 않는다). 글자 수를 맞추려고 문장을 덧붙이지 않고, 키워드 횟수 하한도 없다.
 // 사실: 업체는 source/FACTS.md(블로그 leesh3261), 지역·단지는 data/places.json(K-apt·행정안전부). 가격·비율·시간·보장 숫자는 쓰지 않는다.
 // 2026-11-30 사용자 확인: 누수 작업 함(탐지 장비 종류는 확인 안 됨), 24시간 운영, 애프터서비스 안내는 적지 않는다.
 // n = 지역·단지 표기('원주 단계동', '원주 ○○단지' — 키워드 앞부분 그대로), w = 페이지 단어('하수구막힘').
@@ -13,7 +15,6 @@ export { SVC, SVC_ORDER } from './svc';
 
 const pick = <T,>(arr: T[], seed: string, salt: string): T => arr[seedOf(`${seed}::${salt}`) % arr.length];
 const shuffle = <T,>(arr: T[], s: string, salt: string) => arr.map((x, i) => [seedOf(`${s}::${salt}::${i}`), x] as [number, T]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-const nsp = (t: string) => t.replace(/\s/g, '').length;
 const num = (n: number) => n.toLocaleString('ko-KR');
 
 // 블로그에 올라온 원주 현장 글 수(제목 기준, 2026-11-30 — source/FACTS.md 3절)
@@ -23,33 +24,19 @@ const BLOG_POSTS: Record<string, number> = {
   '원주 부론면': 1, '원주 판부면': 1, '원주 문막읍': 1, '원주 기업도시': 1,
 };
 
-// 한 문단: 첫 문장 + 후보를 해시 순서로 이어 붙여 공백 제외 200~260자. cap = rest 에서 먼저 가져올 최대 문장 수(나머지는 pad 에서).
-const USED = { set: new Set<string>(), tail: [] as string[] }; // ray() 한 번 동안 쓴 문장 — 한 페이지에서 같은 문장을 두 절에 쓰지 않는다
-const firstOf = (pool: string[], s: string, salt: string) => { const f = pool.filter((x) => !USED.set.has(x)); return pick(f.length ? f : pool, s, salt); };
-function para(first: string, rest0: string[], pad0: string[], s: string, salt: string, cap = 9): string {
-  const fresh = (a: string[]) => a.filter((x) => !USED.set.has(x) && x !== first);
-  const rest = fresh(rest0), pad = fresh(pad0);
-  const out = [first];
-  let n = nsp(first);
-  const add = (pool: string[], max: number) => {
-    let k = 0;
-    for (const x of pool) {
-      if (n >= 205 || k >= max) break;
-      if (n + nsp(x) > 258 || out.includes(x)) continue;
-      out.push(x); n += nsp(x); k++;
-    }
-  };
-  add(shuffle(rest, s, salt), cap);
-  add(shuffle(pad, s, `${salt}p`), 9);
-  add(shuffle(rest, s, `${salt}r`), 9);
-  while (n < 200) { // 이름이 긴 단지: 260자 안에 들어가는 문장을 더 붙인다(긴 것부터)
-    const x = [...rest, ...pad, ...USED.tail].filter((y) => !out.includes(y) && !USED.set.has(y) && n + nsp(y) <= 260).sort((a, b) => nsp(b) - nsp(a))[0];
-    if (!x) break;
-    out.push(x); n += nsp(x);
-  }
-  for (const x of out) USED.set.add(x);
-  return out.join(' ');
-}
+// 지역 자리(§)·단어 자리(¤)를 걷어낸다 — 작업 문장은 n·w 자리에 표시를 넣어 부른 뒤 꾸밈말째 지운다('§ 현장에서는' → '현장에서는', '§ ¤ 문의 때' → '문의 때').
+const T = '§', W = '¤';
+export const bare = (t: string) => t
+  .replace(/적은 대로 § ¤ 문의도 봅니다/g, '적은 대로 작업합니다')
+  .replace(/쓰며,? §( ¤)? 현장도 같습니다/g, '씁니다').replace(/방식이고 §( ¤)? 현장도 같습니다/g, '방식입니다').replace(/§( ¤)? 현장도 /g, '현장에서도 ')
+  .replace(/것이 § ¤ 문의에서도 기본/g, '것이 기본').replace(/§ 현장 (변기|배수|주방|배관 상태)/g, '$1').replace(/§ 집의 /g, '').replace(/§ 집 (욕실|배수구 사진|변기 사진)/g, '$1')
+  .replace(/§ ¤[은는] /g, '').replace(/§ ¤ 문의의 방문 시간/g, '방문 시간').replace(/¤ 문의의 방문 시간/g, '방문 시간')
+  .replace(/§ ¤ 문의의 (원인|순서)/g, '$1').replace(/§ 집 (해당|다른|어느) /g, '$1 ').replace(/§ 같은 /g, '같은 ')
+  .replace(/§에서[는도]? /g, '').replace(/§(으로|로|까지|에는|에|의) /g, '').replace(/§ /g, '')
+  .replace(/¤[을를] 찾는/g, '업체를 찾는').replace(/¤ /g, '');
+// 풀에 적은 순서대로 이어진 k 문장(시작 자리만 해시로) — 문장을 섞지 않아야 글이 이어진다
+const win = (pool: string[], s: string, salt: string, k: number) => { if (pool.length <= k) return pool; const i = seedOf(`${s}::${salt}`) % (pool.length - k + 1); return pool.slice(i, i + k); };
+const size = (s: string, salt: string) => 3 + (seedOf(`${s}::${salt}::k`) % 2); // 3~4문장
 
 // ---- 지역·단지 사실 문장 (K-apt·행정안전부 + 블로그 글 수) ----
 const eraLine = (year: number, n: string, w: string, clog: boolean) =>
@@ -128,23 +115,6 @@ const processLines = (kind: string, n: string, w: string): string[] => kind === 
   `작업이 끝나면 물을 충분히 흘려 배수 속도와 연결부를 확인하는 것까지가 ${n} ${w} 작업의 마무리입니다.`,
   `실내에서 풀리지 않으면 건물 밖 오수받이를 열어 메인 배관 쪽에서 작업하기도 해, ${n} ${w} 문의 때 오수받이 위치를 여쭙니다.`,
 ];
-// 묶음 문장(지역만 들어감)에 섞는, 단어가 든 확인·연관 문장
-const genCheck = (n: string, w: string): string[] => [
-  `${w} 문의 때 ${n} 집 해당 자리 사진을 카카오톡 채널로 보내 주시면 상황을 먼저 볼 수 있습니다.`,
-  `${n}에서 ${w} 상담을 하실 때 주택인지 아파트인지, 몇 층인지 알려 주시면 준비할 것이 정해집니다.`,
-  `언제부터 그랬는지, 전에도 같은 일이 있었는지가 ${n} ${w} 문의에서 원인을 좁히는 데 도움이 됩니다.`,
-  `먼저 직접 손을 대 보셨다면 무엇을 했는지 ${n} ${w} 문의 때 알려 주시면 작업에 참고합니다.`,
-  `${w} 문의는 한 곳만으로도 받지만, ${n} 집 다른 배수구 상태도 말씀해 주시면 원인을 가늠하기 쉽습니다.`,
-];
-const genPair = (n: string, w: string, clog = true): string[] => [
-  `${w} 작업으로 ${n}에 방문했을 때 다른 배수구의 물 내려가는 속도도 봐 달라고 하시면 함께 확인합니다.`,
-  clog ? `같은 배관을 쓰는 곳이 함께 느려졌다면 ${n} ${w} 문의는 한 곳이 아니라 이어진 배관 쪽을 봅니다.`
-    : `손볼 자리가 한 곳이 아니라면 ${n} ${w} 문의는 이어진 배관과 연결부를 차례로 봅니다.`,
-  `${n} 집 수전이나 변기 부속이 오래되어 물이 샌다면 ${w} 문의 때 같이 말씀하시면 됩니다.`,
-  clog ? `식당·상가처럼 기름을 많이 쓰는 곳은 ${n} ${w} 문의 때 주방 배수 구조를 먼저 여쭙니다.`
-    : `가게나 사무실이라면 ${n} ${w} 문의 때 영업 시간과 물을 잠글 수 있는 때를 먼저 여쭙니다.`,
-];
-
 // ---- 여섯째 절: 단어 의도별 ----
 const INTENT_H: Record<Intent, string[]> = {
   price: ['금액이 달라지는 이유', '금액을 가르는 것들', '문의할 때 물어볼 것'],
@@ -211,11 +181,6 @@ export function ray(p: Page) {
   const g = intentOf(w);
   const kind = svc.kind;
   const pl = placeLines(P, w, kind !== '교체' && kind !== '누수');
-  USED.set = new Set();
-  USED.tail = [`${n} ${w} 문의는 ${CONTACT.phone}로 받습니다.`, `${w} 문의는 카카오톡 채널로도 받습니다.`, `${n} 방문 시간은 통화로 정합니다.`, `${w} 상담은 증상을 듣는 것부터 시작합니다.`,
-    `사진은 카카오톡 채널로 보내시면 됩니다.`, `${w} 원인은 현장에서 확인합니다.`, `${w} 작업 방법은 원인에 따라 고릅니다.`, `작업 뒤에는 물을 흘려 확인합니다.`, `${w} 금액은 현장 확인 뒤에 안내합니다.`,
-    `증상과 주택 유형을 먼저 알려 주세요.`, `층수를 알려 주시면 준비가 빨라집니다.`, `${w} 문의는 24시간 받습니다.`];
-
   // h1 수식어 — 그 페이지 사실(단지·동네)과 묶음·의도 문구 가운데 해시로 고른다. '키워드 수식어' 40자 안에서
   const subs: string[] = g === 'price' ? ['작업 범위에 따라 달라지는 이유', '현장 확인 뒤에 안내하는 기준', '금액을 가르는 것들']
     : g === 'pick' ? ['원인 확인·장비·마무리로 비교', '문의 전에 물어볼 세 가지', '내시경으로 확인하고 작업하는 곳']
@@ -253,41 +218,29 @@ export function ray(p: Page) {
     ['문의', '전화·카카오톡 채널 → 증상 확인 → 방문 작업'],
   ];
 
-  const what = svc.what.map((f) => f(n));
-  const check = svc.check.map((f) => f(n));
-  const pair = svc.pair.map((f) => f(n));
-  const il = intentLines(g, kind, n, w);
-  const proc = processLines(kind, n, w);
-  const gc = genCheck(n, w), gp = genPair(n, w, kind !== '교체' && kind !== '누수');
-  const p2 = para(pl[0], pl.slice(1), proc.slice(1, 4), s, 's2p');
-  const p4 = para(firstOf(proc.slice(0, 2), s, 's4f'), proc, gc, s, 's4p');
+  const what = svc.what.map((f) => bare(f(T)));
+  const check = svc.check.map((f) => bare(f(T)));
+  const pair = svc.pair.map((f) => bare(f(T)));
+  const il = intentLines(g, kind, n, w), ilr = intentLines(g, kind, T, W).rest.map(bare);
+  const proc = processLines(kind, T, W).map(bare);
+  // 지역 사실 절: 첫 문장(지역 사실) + 이어지는 사실 2~3문장. 둘째 문장부터는 꾸밈말의 지역 이름·단어를 뺀다('원주 단계동 하수구막힘 문의는' → '문의는')
+  const thin = (x: string) => x.split(p.kw).join(w).split(`인 ${n}에서는 `).join('여서 ').split(`${n}에서도 `).join('').split(`${n}에서 `).join('').split(`${n} `).join('').split(`${w} `).join('');
+  const facts2 = [pl[0], ...win(pl.slice(1), s, 's2', size(s, 's2')).map(thin)].join(' ');
+  const p4 = win(proc.slice(0, 5), s, 's4', 4); // 순서 글이라 첫째·둘째 단계에서만 시작한다. // 작업 순서 절 — 여섯째 절에서 같은 문장을 다시 쓰지 않는다
   const S = [
-    { sub: pick(['어떤 상황이고 왜 생기나', '증상과 원인부터', '무슨 문제인가'], s, 's1'), p: para(WORD_LINE[w](n), what, [...pl.slice(1, 3), ...gc.slice(3)], s, 's1p', 2) },
-    { sub: pick(P.kind === '단지' ? ['단지 사실과 배관 사정', '준공 연도·세대 수로 보는 배관', '이 단지에서 먼저 볼 것'] : ['건물과 배관 사정', '단지·세대 사실', '이 동네에서 먼저 볼 것'], s, 's2'), p: p2 },
-    { sub: pick(['문의 전에 확인할 것', '방문 전에 알려 주실 것', '놓치기 쉬운 확인 사항'], s, 's3'), p: para(firstOf(gc, s, 's3f'), check, [...gc, ...pl.slice(3), ...proc.slice(5)], s, 's3p', 2) },
-    { sub: pick(['확인부터 마무리까지', '작업은 이렇게 진행합니다', '방문해서 하는 일 순서'], s, 's4'), p: p4 },
-    { sub: pick(['같이 확인하는 곳', '함께 보면 좋은 곳', '이어진 배관과 다른 배수구'], s, 's5'), p: para(firstOf(gp, s, 's5f'), pair, [...gp, ...what], s, 's5p', 2) },
-    { sub: pick(INTENT_H[g], s, 's6'), p: para(il.first, il.rest, [...proc.slice(4), ...gp, ...gc, ...check, ...pair], s, 's6p') },
+    { sub: pick(['어떤 상황이고 왜 생기나', '증상과 원인부터', '무슨 문제인가'], s, 's1'), p: win(what, s, 's1', size(s, 's1')).join(' ') },
+    { sub: pick(P.kind === '단지' ? ['단지 사실과 배관 사정', '준공 연도·세대 수로 보는 배관', '이 단지에서 먼저 볼 것'] : ['건물과 배관 사정', '단지·세대 사실', '이 동네에서 먼저 볼 것'], s, 's2'), p: facts2 },
+    { sub: pick(['문의 전에 확인할 것', '방문 전에 알려 주실 것', '놓치기 쉬운 확인 사항'], s, 's3'), p: win(check, s, 's3', size(s, 's3')).join(' ') },
+    { sub: pick(['확인부터 마무리까지', '작업은 이렇게 진행합니다', '방문해서 하는 일 순서'], s, 's4'), p: p4.join(' ') },
+    { sub: pick(['같이 확인하는 곳', '함께 보면 좋은 곳', '이어진 배관과 다른 배수구'], s, 's5'), p: win(pair, s, 's5', size(s, 's5')).join(' ') },
+    { sub: pick(INTENT_H[g], s, 's6'), p: [il.first, ...win(ilr.filter((x) => !p4.includes(x)), s, 's6', 3)].join(' ') },
   ];
-  const KW_AT = new Set([0, 1, 2, 5]); // 절 6개 중 4개 h2 에 키워드 전체
-  // 한 문단에 키워드 전체가 3번을 넘으면 넷째부터는 지역을 뺀 단어만
-  const capN = (t: string, max: number) => { let k = 0; return t.split(p.kw).reduce((acc, part, i) => acc + (i === 0 ? '' : (++k > max ? w : p.kw)) + part, ''); };
-  const cnt = (t: string) => t.split(p.kw).length - 1;
-  // 키워드를 줄여 문단이 200자 아래로 내려가면(이름이 긴 단지) 짧은 문장을 덧붙인다
-  const refill = (t: string, i: number) => { let k = 0; while (nsp(t) < 200 && k < 8) { const x = USED.tail[(i + k++) % USED.tail.length]; if (!x.includes(p.kw) && !t.includes(x) && nsp(t) + nsp(x) <= 260) t += ` ${x}`; } return t; };
-  const mk = (max: number) => S.map((x, i) => ({ h: KW_AT.has(i) ? `${p.kw}${i % 2 ? ' — ' : ': '}${x.sub}` : x.sub, p: refill(capN(x.p, max), i * 2) }));
+  const KW_AT = new Set([0, 5]); // 절 6개 중 2개 h2 에만 키워드 전체
+  const sections = S.map((x, i) => ({ h: KW_AT.has(i) ? `${p.kw}${i % 2 ? ' — ' : ': '}${x.sub}` : x.sub, p: x.p }));
 
-  const sf = shuffle(svc.faq, s, 'fq').slice(0, 2).map((f) => ({ q: f.q(n), a: f.a(n) }));
-  const cf = shuffle(COMMON_FAQ, s, 'cq').slice(0, 2).map((f) => ({ q: f.q(n, w), a: f.a(n, w) }));
+  const sf = shuffle(svc.faq, s, 'fq').slice(0, 2).map((f) => ({ q: f.q(n), a: bare(f.a(T)) }));
+  const cf = shuffle(COMMON_FAQ, s, 'cq').slice(0, 2).map((f) => ({ q: f.q(n, w), a: bare(f.a(T, W)) }));
   const faq = [...sf, ...cf];
-  // 키워드 전체 횟수(h1 1 + 핵심 요약·FAQ·관련 안내 h2 3 + 본문) 20회 이하: 넘으면 문단 안 반복을 3 → 2 → 1 → 0 으로 줄인다
-  const fixed = 4 + cnt(lead) + cnt(summary) + faq.reduce((a, f) => a + cnt(f.q) + cnt(f.a), 0);
-  let sections = mk(3);
-  for (const max of [2, 1, 0]) {
-    if (fixed + sections.reduce((a, x) => a + cnt(x.h) + cnt(x.p), 0) <= 19) break;
-    sections = mk(max);
-  }
-
   return { title, cat: `원주 · ${CAT[P.kind]} · ${svc.name}`, h1sub, lead, summary, facts, sections, faq, svc, description: desc80(p, P) };
 }
 
