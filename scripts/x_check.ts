@@ -30,6 +30,8 @@ for (const p of OPEN_PAGES) {
   if (r.sections.filter((x) => x.h.includes(p.kw)).length > 2) add('키워드 h2 2개 초과', p.kw);
   if (r.faq.length !== 5 || new Set(r.faq.map((f) => f.q)).size !== 5) add('FAQ 5개 아님', p.kw);
   for (const f of r.faq) { const c = sents(f.a).length + (f.a.split(/(?<=[.?!])\s+/)[0].length <= 8 ? 1 : 0); if (c < 2) add('FAQ 답 2문장 미만', `${p.kw} | ${f.q}`); }
+  // 답 첫 문장은 주어가 있는 온전한 문장으로('살짝 띄웁니다.' '됩니다.' 꼴 금지 — 2026-12-04)
+  for (const f of r.faq) if (f.a.split(/(?<=[.?!])\s+/)[0].length < 14) add('FAQ 답 첫 문장이 한두 마디', `${p.kw} | ${f.a.slice(0, 20)}`);
   // 이어 읽히는지: 문단이 접속어로 시작하지 않고, 같은 끝맺음이 한 문단에 3번 이상 나오지 않는다
   for (const x of r.sections) {
     const ss = sents(x.p);
