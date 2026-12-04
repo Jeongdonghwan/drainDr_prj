@@ -1,3 +1,4 @@
+import { PARA } from '../../../lib/para';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -29,7 +30,8 @@ export default function ServicePage({ params }: { params: { svc: string } }) {
   const top = pages.filter((p) => p.unit === '시' || p.unit === '구').slice(0, 24);
   const local = pages.filter((p) => p.unit === '동' || p.unit === '생활권').slice(0, 36);
   const cx = pages.filter((p) => p.unit === '단지').slice(0, 24);
-  const faq = s.faq.map((f) => ({ q: f.q(HERE), a: f.a(HERE) }));
+  const para = PARA[k];
+  const faq = para.qa.map((f) => ({ q: f.q(HERE), a: f.a }));
   const qnas = getQnas().filter((x) => x.service === k).slice(0, 6);
   const shots = casesByTag(k, 6);
   const url = `/service/${encodeURIComponent(k)}/`;
@@ -51,9 +53,9 @@ export default function ServicePage({ params }: { params: { svc: string } }) {
 
       <div className="wrap ray">
         <article className="ray-article">
-          <section data-reveal><h2>{s.name}, 어떤 문제인가</h2><p>{s.what.map((f) => f(HERE)).filter((x) => !x.includes('가까운')).slice(0, 4).join(' ')}</p></section>
-          <section data-reveal><h2>{s.name} 문의 전에 확인할 것</h2><p>{s.check.slice(0, 4).map((f) => f(HERE)).join(' ')}</p></section>
-          <section data-reveal><h2>같이 확인하는 곳</h2><p>{s.pair.map((f) => f(HERE)).filter((x) => !x.includes('주변')).join(' ')}</p></section>
+          <section data-reveal><h2>{s.name}, 어떤 문제인가</h2>{para.what.map((t) => <p key={t}>{t}</p>)}</section>
+          <section data-reveal><h2>{s.name} 문의 전에 확인할 것</h2>{para.check.map((t) => <p key={t}>{t}</p>)}</section>
+          <section data-reveal><h2>같이 확인하는 곳</h2>{para.pair.map((t) => <p key={t}>{t}</p>)}</section>
         </article>
 
         {shots.length > 0 && <div className="shots ray-shots">
@@ -62,7 +64,7 @@ export default function ServicePage({ params }: { params: { svc: string } }) {
 
         <section className="ray-faq" id="faq">
           <h2>{s.name} 자주 묻는 질문</h2>
-          <div className="faq">{faq.map((f) => <details key={f.q} data-reveal><summary>{f.q}<i /></summary><p>{f.a}</p></details>)}</div>
+          <div className="faq">{faq.map((f) => <details key={f.q} open data-reveal><summary>{f.q}<i /></summary><p>{f.a}</p></details>)}</div>
         </section>
 
         <section className="ray-rel">

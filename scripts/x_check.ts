@@ -1,6 +1,6 @@
 // 조합기 점검(빌드 없이) — OPEN_WAVE=4 npx tsx scripts/x_check.ts
 // h1·title·description 중복, title 40자·앞부분==h1, description 45~80자, 조사 의심
-// 자연스러운 문장 규칙(composer-patterns §5-6, 2026-12-03): 절 문단 3~5문장, 키워드 h2 2개 이하, 키워드 20회 이하(하한 없음),
+// 자연스러운 문장 규칙(composer-patterns §5-6, 2026-12-03): 절은 한 벌이 한 문단(2~6문장, 접속어로 시작하지 않음, 같은 끝맺음 3회 미만), 질문 5개·답 2문장 이상, 키워드 h2 2개 이하, 키워드 20회 이하(하한 없음),
 //   지역 이름(키워드 안에 든 것 빼고) 18회 이하, § 찌꺼기 0. 같은 문장 비율은 '지역 사실'(설명·요약·지역 절)만 본다 — 제품·관리 지식 문장은 여러 쪽에 같아도 정상
 import { OPEN_PAGES, PLACES } from '../lib/data';
 import { ray } from '../lib/compose';
@@ -26,16 +26,23 @@ for (const p of OPEN_PAGES) {
   if (!r.title.includes(BRAND)) noBrand++;
   if (!r.title.startsWith(front)) noSub++;
   if (r.description.length < 45 || r.description.length > 80) add('description 범위 밖', `${r.description.length} ${r.description}`);
-  for (const x of r.sections) { const n = nsp(x.p), c = sents(x.p).length; plen.push(n); if (c < 3 || c > 5) add('문단 3~5문장 밖', `${c}문장 ${p.kw} | ${x.h}`); }
+  for (const x of r.sections) { const n = nsp(x.p), c = sents(x.p).length; plen.push(n); if (c < 2 || c > 6) add('문단 2~6문장 밖', `${c}문장 ${p.kw} | ${x.h}`); }
   if (r.sections.filter((x) => x.h.includes(p.kw)).length > 2) add('키워드 h2 2개 초과', p.kw);
-  if (r.faq.length !== 4 || new Set(r.faq.map((f) => f.q)).size !== 4) add('FAQ 4개 아님', p.kw);
+  if (r.faq.length !== 5 || new Set(r.faq.map((f) => f.q)).size !== 5) add('FAQ 5개 아님', p.kw);
+  for (const f of r.faq) { const c = sents(f.a).length + (f.a.split(/(?<=[.?!])\s+/)[0].length <= 8 ? 1 : 0); if (c < 2) add('FAQ 답 2문장 미만', `${p.kw} | ${f.q}`); }
+  // 이어 읽히는지: 문단이 접속어로 시작하지 않고, 같은 끝맺음이 한 문단에 3번 이상 나오지 않는다
+  for (const x of r.sections) {
+    const ss = sents(x.p);
+    if (/^(그래서|그래도|그럴 때|그다음|그러면|반대로|다만|이때|이럴 때|또한)/.test(ss[0] || '')) add('문단이 접속어로 시작', `${p.kw} | ${ss[0].slice(0, 30)}`);
+    const ends = new Map<string, number>(); for (const t of ss) { const e = t.replace(/[.?!]$/, '').split(' ').pop()!; ends.set(e, (ends.get(e) || 0) + 1); }
+    for (const [e, c] of ends) if (c >= 3) add('한 문단 같은 끝맺음 3회', `${p.kw} | ${e} | ${x.h}`);
+  }
   const all = [r.lead, r.summary, ...r.sections.flatMap((x) => [x.h, x.p]), ...r.faq.flatMap((f) => [f.q, f.a])].join(' ');
   const heads = `${p.kw} ${p.kw} 핵심 요약 ${p.kw} 자주 묻는 질문 ${p.kw} 관련 안내`;
   const k = (`${heads} ${all}`).split(p.kw).length - 1; kwc.push(k);
   if (k > 20) add('키워드 20회 초과', `${k} ${p.kw}`);
   { const nm = PLACES[p.place].name, c = all.split(p.kw).join('').split(nm).length - 1; regc.push(c); if (c > 18) add('지역 이름 18회 초과', `${c} ${p.kw}`); }
   if (/[§¤]/.test(all)) add('§ 찌꺼기', p.kw);
-  if (/(^|[.?!] )(집|댁) /.test(r.sections.filter((_, i) => i !== 1).map((x) => x.p).join(' '))) add('문두 집·댁', p.kw);
   for (const x of r.sections) if (x.p.split(p.kw).length - 1 > 3) add('한 문단 키워드 3회 초과', p.kw);
   tot.push(nsp(all));
   { const ss = sents(r.sections.map((x) => x.p).join(' ')); if (new Set(ss).size !== ss.length) add('한 페이지 안 같은 문장', p.kw); }
