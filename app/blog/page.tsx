@@ -6,8 +6,8 @@ import { breadcrumbJsonLd, itemListJsonLd } from '../../lib/jsonld';
 import { Actions, IconArrow, JsonLd, PhotoTop, pickPhoto } from '../../components/Common';
 import { BRAND, BLOG, shareMeta } from '../../lib/site';
 
-const TITLE = `하수구·배관 궁금증 | ${BRAND}`;
-const DESC = `싱크대 물이 천천히 내려갈 때, 변기에 물티슈가 들어갔을 때처럼 ${BRAND}가 문의 때 자주 받는 질문을 정리합니다.`;
+const TITLE = process.env.WEBBLOG ? '춘천·홍천·횡성·평창·원주 싱크대막힘·하수구막힘·누수탐지 | 배관닥터' : `하수구·배관 궁금증 | ${BRAND}`;
+const DESC = process.env.WEBBLOG ? '춘천·홍천·횡성·평창·원주 싱크대막힘·하수구막힘·변기막힘·누수탐지·고압세척·하수구뚫는업체 전체 글. 막힌 원인과 고치는 순서, 배관닥터' : `싱크대 물이 천천히 내려갈 때, 변기에 물티슈가 들어갔을 때처럼 ${BRAND}가 문의 때 자주 받는 질문을 정리합니다.`;
 export const metadata: Metadata = {
   title: TITLE,
   description: DESC,

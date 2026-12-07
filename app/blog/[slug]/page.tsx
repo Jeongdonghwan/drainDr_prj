@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { isLive } from '../../../lib/links';
 import { notFound } from 'next/navigation';
-import { getPosts, getPost, postPath, postEncodedPath, ogKey } from '../../../lib/blog';
+import { getPosts, getPost, postPath, postEncodedPath, ogKey, MAIN_URL } from '../../../lib/blog';
 import { breadcrumbJsonLd } from '../../../lib/jsonld';
 import { Actions, IconArrow, JsonLd, PhotoTop, pickPhoto } from '../../../components/Common';
 import { BRAND, SITE_URL, shareMeta } from '../../../lib/site';
@@ -21,7 +21,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const url = postEncodedPath(p);
   const share = shareMeta(ogKey(p), `${p.title} - ${BRAND}`, { title: p.title, description: p.description, url });
   return {
-    title: `${p.title} | ${BRAND}`,
+    title: process.env.WEBBLOG && `${p.title} | ${BRAND}`.length > 40 ? p.title : `${p.title} | ${BRAND}`, // 블로그 서브도메인: 40자를 넘으면 상호를 붙이지 않는다
     description: p.description,
     alternates: { canonical: url },
     ...share,
@@ -40,6 +40,10 @@ const Inline = ({ text }: { text: string }) => (
   })}</>
 );
 
+// 블로그 서브도메인 글은 BlogPosting, 글쓴이는 본 사이트 업체(본 빌드는 그대로 Article + 같은 도메인 @id)
+const WB = !!process.env.WEBBLOG;
+const org = WB ? { '@type': 'Organization', name: BRAND, url: `${MAIN_URL}/` } : { '@id': `${SITE_URL}/#business` };
+
 export default function BlogPost({ params }: { params: { slug: string } }) {
   const p = getPost(params.slug);
   if (!p) notFound();
@@ -51,20 +55,20 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
       <JsonLd data={[
         breadcrumbJsonLd([{ name: '홈', path: '/' }, { name: '블로그', path: '/blog/' }, { name: p.title, path }]),
         {
-          '@context': 'https://schema.org', '@type': 'Article',
+          '@context': 'https://schema.org', '@type': WB ? 'BlogPosting' : 'Article',
           headline: p.title, description: p.description, inLanguage: 'ko',
-          datePublished: p.publishedAt, dateModified: p.publishedAt,
+          datePublished: p.publishedAt, dateModified: p.updated,
           image: `${SITE_URL}/og/${encodeURIComponent(ogKey(p))}.jpg`,
           mainEntityOfPage: `${SITE_URL}${path}`,
-          author: { '@id': `${SITE_URL}/#business` },
-          publisher: { '@id': `${SITE_URL}/#business` },
+          author: org,
+          publisher: org,
           keywords: p.keyword,
         },
       ]} />
       <PhotoTop photo={pickPhoto(p.slug)} className="page-hero">
         <nav className="crumbs" aria-label="경로"><Link prefetch={false} href="/">홈</Link><span>/</span><Link prefetch={false} href="/blog/">블로그</Link></nav>
         <h1 className="page-title">{p.title}</h1>
-        <p className="page-lead">{fmt(p.publishedAt)} · {BRAND}</p>
+        <p className="page-lead">{WB ? <time dateTime={p.publishedAt}>{fmt(p.publishedAt)}</time> : fmt(p.publishedAt)}{p.updated !== p.publishedAt && <> · 수정 {fmt(p.updated)}</>} · {BRAND}</p>
       </PhotoTop>
       <div className="wrap content">
         <article className="prose post">
@@ -73,6 +77,8 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
               <h2>{s.h}</h2>
               {s.blocks.map((b, j) => {
                 if (typeof b === 'string') return <p key={j} className={i === 0 && j === 0 ? 'first' : ''}><Inline text={b} /></p>;
+                if ('img' in b) return <figure key={j} style={{ margin: '8px 0 26px' }}><div className="ph"><img src={b.img} alt={b.alt} loading="lazy" /></div>{b.cap && <figcaption style={{ marginTop: 8, fontSize: '.88rem', color: 'var(--muted)' }}>{b.cap}</figcaption>}</figure>;
+                if ('table' in b) return <table key={j} className="cx-table" style={{ margin: '8px 0 26px' }}><thead><tr>{b.table[0].map((c, k) => <th key={k}><Inline text={c} /></th>)}</tr></thead><tbody>{b.table.slice(1).map((r, k) => <tr key={k}>{r.map((c, n) => <td key={n}><Inline text={c} /></td>)}</tr>)}</tbody></table>;
                 const Tag = b.ol ? 'ol' : 'ul';
                 return <Tag key={j}>{b.items.map((t, k) => <li key={k}><Inline text={t} /></li>)}</Tag>;
               })}
@@ -83,6 +89,7 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
           <h2 className="area-h">작업 문의</h2>
           <p className="prose-p">전화나 카카오톡 채널로 막힌 곳과 증상을 알려 주세요. 현장을 확인한 뒤 작업 방법과 금액을 안내합니다.</p>
           <Actions />
+          {WB && <p className="prose-p"><a href={`${MAIN_URL}/`}>{BRAND} 홈페이지에서 원주·춘천·평창·홍천·횡성 작업 안내 보기</a></p>}
         </section>
         {others.length > 0 && (
           <section className="sec">

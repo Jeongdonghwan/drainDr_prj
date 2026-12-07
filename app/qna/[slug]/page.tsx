@@ -12,7 +12,7 @@ import { BRAND, SITE_URL, shareMeta } from '../../../lib/site';
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  const xs = getQnas();
+  const xs = getQnas().slice(0, process.env.WEBBLOG ? 1 : undefined); // WEBBLOG=1 은 1쪽만
   return xs.length ? xs.map((x) => ({ slug: x.slug })) : [{ slug: '_none' }];
 }
 

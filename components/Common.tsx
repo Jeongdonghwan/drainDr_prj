@@ -1,6 +1,6 @@
 // 공통 UI — 이모지 없이 선 아이콘, 각진 버튼. 사진은 업체가 준 현장 사진(data/cases.json)과 홍보 이미지(public/brand).
 import Link from 'next/link';
-import { BRAND, CONTACT, BUSINESS, BLOG, KAKAO, UPDATED, tel } from '../lib/site';
+import { BRAND, CONTACT, BUSINESS, BLOG, KAKAO, UPDATED, SERVICE_AREAS, tel } from '../lib/site';
 import { CASES, Case } from '../lib/data';
 
 export const JsonLd = ({ data }: { data: object | object[] }) => (
@@ -87,6 +87,7 @@ export const Header = () => (
     <nav className="wrap nav-m" aria-label="모바일 메뉴">
       {NAV.map(([h, t]) => <Link key={h} href={h} prefetch={false}>{t}</Link>)}
     </nav>
+    <div className="area-strip"><p className="wrap"><b>출장 지역</b>{SERVICE_AREAS.map(([g, c]) => <span key={g}><em>{g}</em>{c.join(' · ')}</span>)}</p></div>
   </header>
 );
 
@@ -95,7 +96,7 @@ export const Footer = () => (
     <div className="wrap foot-grid">
       <div>
         <strong className="foot-brand">{BRAND}</strong>
-        <p>하수구막힘 · 변기막힘 · 싱크대막힘 · 배수구막힘 · 냄새 · 고압세척·내시경 · 수전·변기부속 교체<br />원주시 동 지역 · 문막읍 · 8개 면</p>
+        <p>하수구막힘 · 변기막힘 · 싱크대막힘 · 배수구막힘 · 냄새 · 고압세척·내시경 · 수전·변기부속 교체<br />출장 지역 {SERVICE_AREAS.map(([g, c]) => `${g} ${c.join('·')}`).join(' / ')}</p>
         <p><Link href="/about/" prefetch={false}>소개</Link> · <Link href="/service/" prefetch={false}>작업 안내</Link> · <Link href="/qna/" prefetch={false}>자주 묻는 질문</Link> · <Link href="/area/" prefetch={false}>지역·단지 안내</Link> · <Link href="/cases/" prefetch={false}>작업 사진</Link> · <Link href="/blog/" prefetch={false}>블로그</Link> · <a href="/rss.xml">RSS</a></p>
         <p><a href={BLOG} target="_blank" rel="noopener noreferrer">네이버 블로그</a> · <a href={KAKAO} target="_blank" rel="noopener noreferrer">카카오톡 채널</a></p>
       </div>

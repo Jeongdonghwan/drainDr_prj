@@ -10,7 +10,7 @@ import { BRAND, UPDATED, shareMeta } from '../../../lib/site';
 import { Actions, CaseImg, IconArrow, JsonLd, PhotoTop, casesByTag, pickPhoto } from '../../../components/Common';
 
 export const dynamicParams = false;
-export const generateStaticParams = () => SVC_ORDER.map((svc) => ({ svc }));
+export const generateStaticParams = () => SVC_ORDER.slice(0, process.env.WEBBLOG ? 1 : undefined).map((svc) => ({ svc })); // WEBBLOG=1 은 1쪽만
 const key = (v: string) => { try { return decodeURIComponent(v); } catch { return v; } };
 const HERE = '원주'; // 허브 문장에 넣는 지역 이름
 

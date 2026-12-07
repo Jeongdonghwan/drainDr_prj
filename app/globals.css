@@ -954,3 +954,13 @@ body:has(.sian) .sticky-bar { display: none; }
 }
 .hb-call b{white-space:nowrap}@media(max-width:900px){.hb-btns{flex-direction:column}.hb-call,.hb-kakao{flex:none;width:100%;justify-content:center}}
 .wb-end img { display: block; margin: 0 auto; } .wb-end .wb-btns { margin-top: 30px; }
+
+/* 출장 지역 띠 — 머리말 아래 (lib/site.ts SERVICE_AREAS) */
+.area-strip { background: var(--navy); color: #fff; }
+.area-strip p { margin: 0 auto; padding-top: 7px; padding-bottom: 7px; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .84rem; line-height: 1.5; }
+.area-strip b { font-weight: 800; }
+.area-strip em { font-style: normal; font-weight: 700; opacity: .7; margin-right: 6px; }
+@media (max-width: 760px) {
+  .area-strip p { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding: 6px 16px; }
+  .area-strip p::-webkit-scrollbar { display: none; }
+}

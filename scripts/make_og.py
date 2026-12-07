@@ -1,6 +1,7 @@
 """페이지별 og 이미지(1200x630 JPEG) → public/og/<key>.jpg  (home, area, cases, blog, area-<시구>, <키워드 슬러그>, blog-<글 슬러그>)
    python -I scripts/make_og.py           # 없는 것만 생성
    python -I scripts/make_og.py --force   # 전부 다시
+   WEBBLOG=1 python -I scripts/make_og.py # 블로그 서브도메인: blog-home·blog·blog-<content/webblog 글> 만 (deploy_blog.sh 가 빌드 전에 돌림)
 배경 = 배관닥터 현장 사진(public/img/w*.jpg, 'top' 태그) 어둡게, 글자 = 굵은 한글 키워드.
 키워드 페이지는 열린 묶음(OPEN_WAVE, 없으면 data/drip.json 으로 오늘 묶음 계산)까지만 만든다 — 4만 쪽을 한 번에 만들지 않게.
 Q&A(content/qna)·블로그는 공개일이 지난 것만.
@@ -84,6 +85,10 @@ def blog_posts(folder='blog', key='title'):  # content/<folder>/*.md ('_' 시작
 def main():
     force = '--force' in sys.argv
     OUT.mkdir(parents=True, exist_ok=True)
+    if os.environ.get('WEBBLOG'):
+        jobs = [('blog-home', '원주·춘천·평창·홍천·횡성 하수구막힘·누수탐지', '하수구 · 변기 · 싱크대 · 누수'), ('blog', '하수구·배관 궁금증', '원인 · 구조 · 관리')] + \
+               [(f'blog-{s}', t, '하수구 · 변기 · 싱크대 · 누수') for s, t in blog_posts('webblog')]
+        return render_all(jobs, force)
     pages = json.loads((ROOT / 'data' / 'site-pages.json').read_text(encoding='utf-8'))['pages']
     cities = json.loads((ROOT / 'data' / 'places.json').read_text(encoding='utf-8'))['cityOrder']
     wave = int(os.environ.get('OPEN_WAVE') or 0)
@@ -100,6 +105,10 @@ def main():
             ('service', '하수구·변기·싱크대 작업 안내', '막힘 · 세척 · 교체'),
             ('qna', '자주 묻는 질문', '하수구 · 변기 · 싱크대 Q&A'),
             ('blog', '하수구·배관 궁금증', '원인 · 구조 · 관리')] +            [(f'area-{c}', f'{c} 지역·단지별 안내', '동네 · 아파트 단지별 안내') for c in cities] +            [(f'service-{k}', v, '원인 · 문의 전에 확인할 것') for k, v in svc.items()] +            [(p['slug'], p['kw'], '원인 확인 뒤 작업 · 전화·카카오톡 문의') for p in pages if p['wave'] <= wave] +            [(f'blog-{s}', t, '하수구·배관 궁금증') for s, t in blog_posts()] +            [(f'qna-{s}', t, '자주 묻는 질문') for s, t in blog_posts('qna', 'q')]
+    render_all(jobs, force)
+
+
+def render_all(jobs, force):
     jobs = [j for j in jobs if force or not (OUT / f'{j[0]}.jpg').exists()]
     bases = [base(p) for p in sorted((ROOT / 'public' / 'img').glob('w*.jpg'))] if jobs else []
     assert not jobs or bases, 'og 배경 사진(public/img/w*.jpg) 없음 — prepare_images.py 먼저'

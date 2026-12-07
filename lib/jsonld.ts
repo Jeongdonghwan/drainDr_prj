@@ -1,4 +1,4 @@
-import { SITE_URL, SITE_NAME, BRAND, CONTACT, BUSINESS, BLOG, KAKAO, UPDATED } from './site';
+import { SITE_URL, SITE_NAME, BRAND, CONTACT, BUSINESS, BLOG, KAKAO, UPDATED, SERVICE_AREAS } from './site';
 import { existsSync } from 'fs';
 import { join } from 'path';
 
@@ -26,7 +26,7 @@ export const businessJsonLd = () => ({
   openingHours: 'Mo-Su 00:00-23:59',
   address: { '@type': 'PostalAddress', addressCountry: 'KR', addressRegion: '강원특별자치도', addressLocality: BUSINESS.locality, streetAddress: BUSINESS.streetAddress },
   sameAs: [BLOG, KAKAO],
-  areaServed: ['원주시'],
+  areaServed: SERVICE_AREAS.flatMap(([, c]) => c),
   knowsAbout: ['하수구막힘', '변기막힘', '싱크대막힘', '배수구막힘', '배관 내시경', '스케일링', '고압세척', '수전 교체', '변기 부속 교체'],
 });
 

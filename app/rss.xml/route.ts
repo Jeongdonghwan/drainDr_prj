@@ -14,7 +14,8 @@ const item = (title: string, link: string, desc: string, date?: string) =>
 export function GET() {
   const posts = getPosts().map((p) => item(p.title, `${SITE_URL}${postEncodedPath(p)}`, p.description, p.publishedAt));
   const qnas = getQnas().map((x) => item(x.title, `${SITE_URL}${qnaEncodedPath(x)}`, x.description, x.date));
-  const items = [...OPEN_PAGES].sort((a, b) => b.wave - a.wave || a.no - b.no).slice(0, 1000).map((p) => {
+  // WEBBLOG=1: 키워드 페이지 없이 글만(rss_posts.py 가 다시 씀)
+  const items = (process.env.WEBBLOG ? [] : [...OPEN_PAGES]).sort((a, b) => b.wave - a.wave || a.no - b.no).slice(0, 1000).map((p) => {
     const r = ray(p);
     return item(r.title, `${SITE_URL}${pageEncodedPath(p)}`, r.description);
   });

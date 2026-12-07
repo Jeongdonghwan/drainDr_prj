@@ -7,7 +7,7 @@ import { BRAND, UPDATED, shareMeta } from '../../../lib/site';
 import { Actions, IconArrow, JsonLd, PhotoTop, pickPhoto } from '../../../components/Common';
 
 export const dynamicParams = false;
-export const generateStaticParams = () => openCities().map((city) => ({ city }));
+export const generateStaticParams = () => openCities().slice(0, process.env.WEBBLOG ? 1 : undefined).map((city) => ({ city })); // WEBBLOG=1 은 1쪽만
 const key = (v: string) => { try { return decodeURIComponent(v); } catch { return v; } };
 
 export function generateMetadata({ params }: { params: { city: string } }): Metadata {
