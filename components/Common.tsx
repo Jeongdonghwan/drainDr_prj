@@ -70,7 +70,7 @@ export const SectionHead = ({ no, title, sub }: { no?: string; title: string; su
 // 로고: 업체가 준 방패 심볼(public/brand/mark.png)
 export const LogoMark = () => <img src="/brand/mark.png" alt={`${BRAND} 로고`} width={40} height={40} className="logo-img" />;
 
-const NAV = [['/service/', '작업 안내'], ['/cases/', '작업 사진'], ['/qna/', 'Q&A'], ['/area/', '지역·단지']] as const;
+const NAV = [['/#area', '서비스지역'], ['/service/', '작업 안내'], ['/cases/', '작업 사진'], ['/qna/', 'Q&A'], ['/area/', '지역·단지']] as const;
 
 export const Header = () => (
   <header className="site-header">
@@ -80,14 +80,13 @@ export const Header = () => (
         <span className="logo-text"><b>{BRAND}</b><small>원주 하수구 · 변기 · 싱크대 막힘</small></span>
       </Link>
       <nav className="nav" aria-label="주 메뉴">
-        {NAV.map(([h, t]) => <Link key={h} href={h} className="hide-m" prefetch={false}>{t}</Link>)}
+        {NAV.map(([h, t]) => h.includes('#') ? <a key={h} href={h} className="hide-m">{t}</a> : <Link key={h} href={h} className="hide-m" prefetch={false}>{t}</Link>)}
         <a href={tel} className="nav-call" aria-label={`전화 ${CONTACT.phone}`}><IconPhone /><span>{CONTACT.phone}</span></a>
       </nav>
     </div>
     <nav className="wrap nav-m" aria-label="모바일 메뉴">
-      {NAV.map(([h, t]) => <Link key={h} href={h} prefetch={false}>{t}</Link>)}
+      {NAV.map(([h, t]) => h.includes('#') ? <a key={h} href={h}>{t}</a> : <Link key={h} href={h} prefetch={false}>{t}</Link>)}
     </nav>
-    <div className="area-strip"><p className="wrap"><b>출장 지역</b>{SERVICE_AREAS.map(([g, c]) => <span key={g}><em>{g}</em>{c.join(' · ')}</span>)}</p></div>
   </header>
 );
 

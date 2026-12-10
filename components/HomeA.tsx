@@ -4,7 +4,7 @@ import { CASES, OPEN_PAGES, PLACES, pagePath, pageEncodedPath } from '../lib/dat
 import { SVC, SVC_ORDER } from '../lib/compose';
 import { getPosts, postPath } from '../lib/blog';
 import { getQnas, qnaPath } from '../lib/qna';
-import { BRAND, BUSINESS, CONTACT, KAKAO, shareMeta, tel } from '../lib/site';
+import { BRAND, BUSINESS, CONTACT, KAKAO, SERVICE_AREAS, shareMeta, tel } from '../lib/site';
 import { faqJsonLd, itemListJsonLd } from '../lib/jsonld';
 import { HeroA } from '../components/Hero';
 import { Actions, CaseImg, IconArrow, IconChat, IconPhone, JsonLd, Svg, casesByTag } from '../components/Common';
@@ -82,6 +82,13 @@ export function HomeA({ h = true }: { h?: boolean }) {
       <JsonLd data={[faqJsonLd(FAQ), itemListJsonLd(city.slice(0, 30).map((p) => ({ name: p.kw, path: pageEncodedPath(p) })))]} />
 
       <HeroA h={h} />
+
+      <section className="svc-area" id="area">
+        <div className="wrap">
+          <h2>서비스지역</h2>
+          <dl>{SERVICE_AREAS.map(([g, c]) => <div key={g}><dt>{g}</dt><dd>{c.join(' · ')}</dd></div>)}</dl>
+        </div>
+      </section>
 
       <section className="sx sx-pale">
         <div className="wrap ev">
