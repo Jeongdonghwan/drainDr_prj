@@ -5,6 +5,7 @@ import { getPosts, postPath, postEncodedPath, postImage, type Post } from '../li
 import { itemListJsonLd } from '../lib/jsonld';
 import { BRAND, CONTACT, KAKAO, shareMeta, tel } from '../lib/site';
 import { CaseImg, IconArrow, IconChat, IconPhone, JsonLd, pickPhoto } from '../components/Common';
+import HomeMoreLinks from '../components/HomeMoreLinks';
 
 // 메인 본문은 components/HomeA.tsx (시안 B 는 HomeB.tsx, 비교 페이지 /sian/)
 // WEBBLOG=1(서브도메인 블로그, scripts/deploy_blog.sh) 빌드: 메인 첫 화면 + 최신 블로그. webblog_out.py 가 data-webblog-home 이 있는 index.html 만 남긴다
@@ -57,6 +58,8 @@ function BlogHome() {
           <p className="case-note"><Link prefetch={false} href="/blog/" className="more">전체 글 보기 <IconArrow /></Link></p>
         </section>
       </div>
+      <HomeMoreLinks />
+
     </main>
   );
 }
