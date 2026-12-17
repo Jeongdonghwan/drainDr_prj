@@ -7,6 +7,7 @@ import { getQnas, qnaPath } from '../lib/qna';
 import { BRAND, BUSINESS, CONTACT, KAKAO, SERVICE_AREAS, shareMeta, tel } from '../lib/site';
 import { faqJsonLd, itemListJsonLd } from '../lib/jsonld';
 import { HeroA } from '../components/Hero';
+import HomeMoreLinks from './HomeMoreLinks';
 import { Actions, CaseImg, IconArrow, IconChat, IconPhone, JsonLd, Svg, casesByTag } from '../components/Common';
 
 const HOME_TITLE = `${BRAND} | 원주 하수구막힘·변기막힘·싱크대막힘`;
@@ -240,6 +241,7 @@ export function HomeA({ h = true }: { h?: boolean }) {
         </div>
       </section>
 
+      {h && <HomeMoreLinks />}
       <section className="closing">
         <div className="wrap" data-reveal>
           <h2>작업 문의</h2>
