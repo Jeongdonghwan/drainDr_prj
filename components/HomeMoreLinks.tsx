@@ -4,7 +4,7 @@ import links from '../data/home-links.json';
 // 홈 링크 시험(skills_all research/12, 2026-12-17): 홈에서 한 번에 닿는 쪽을 네이버가 먼저 색인하는지 본다.
 // 목록은 data/home-links.json — 시험이 끝나면 그 파일을 [] 로 비우면 묶음이 사라진다.
 export default function HomeMoreLinks() {
-  if (!links.length) return null;
+  if (process.env.WEBBLOG || !links.length) return null; // 블로그 서브도메인 빌드에는 넣지 않는다(주소가 본 도메인 기준)
   return (
     <section aria-labelledby="more-links" style={{ padding: '56px 0' }}>
       <div className="wrap">
