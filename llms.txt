@@ -65,9 +65,11 @@
 - [원주 변기부속 물탱크 부속 바꾸고 수위 확인 | 배관닥터](https://draindoctor.co.kr/%EC%9B%90%EC%A3%BC-%EB%B3%80%EA%B8%B0%EB%B6%80%EC%86%8D/)
 
 ## 최근 글
-- [싱크대 배수호스 누수 확인 방법 | 배관닥터](https://draindoctor.co.kr/blog/%EC%8B%B1%ED%81%AC%EB%8C%80-%EB%B0%B0%EC%88%98%ED%98%B8%EC%8A%A4-%EB%88%84%EC%88%98-%ED%99%95%EC%9D%B8/)
+- [세탁기 배수호스 연결에서 물이 새는 자리 | 배관닥터](https://draindoctor.co.kr/blog/%EC%84%B8%ED%83%81%EA%B8%B0-%EB%B0%B0%EC%88%98%ED%98%B8%EC%8A%A4-%EC%97%B0%EA%B2%B0/)
+- [에어컨 드레인배관이 막히면 벽이 젖는 이유 | 배관닥터](https://draindoctor.co.kr/blog/%EC%97%90%EC%96%B4%EC%BB%A8-%EB%93%9C%EB%A0%88%EC%9D%B8%EB%B0%B0%EA%B4%80-%EB%A7%89%ED%9E%98/)
 - [물티슈가 변기에서 풀리지 않는 이유, 휴지와 다른 재질 | 배관닥터](https://draindoctor.co.kr/blog/%EB%AC%BC%ED%8B%B0%EC%8A%88-%EB%B3%80%EA%B8%B0-%ED%92%80%EB%A6%AC%EC%A7%80-%EC%95%8A%EB%8A%94-%EC%9D%B4%EC%9C%A0/)
 - [변기 물탱크 부속 구조, 물을 채우는 쪽과 내보내는 쪽 | 배관닥터](https://draindoctor.co.kr/blog/%EB%B3%80%EA%B8%B0-%EB%AC%BC%ED%83%B1%ED%81%AC-%EB%B6%80%EC%86%8D-%EA%B5%AC%EC%A1%B0/)
+- [싱크대 배수호스 누수 확인 방법 | 배관닥터](https://draindoctor.co.kr/blog/%EC%8B%B1%ED%81%AC%EB%8C%80-%EB%B0%B0%EC%88%98%ED%98%B8%EC%8A%A4-%EB%88%84%EC%88%98-%ED%99%95%EC%9D%B8/)
 - [뜨거운 물로 기름때가 풀리지 않는 이유 | 배관닥터](https://draindoctor.co.kr/blog/%EB%9C%A8%EA%B1%B0%EC%9A%B4-%EB%AC%BC-%EA%B8%B0%EB%A6%84%EB%95%8C-%ED%95%9C%EA%B3%84/)
 - [싱크대 꿀렁거리는 소리는 공기가 내는 소리입니다 | 배관닥터](https://draindoctor.co.kr/blog/%EC%8B%B1%ED%81%AC%EB%8C%80-%EA%BF%80%EB%A0%81-%EC%86%8C%EB%A6%AC-%EA%B3%B5%EA%B8%B0/)
 - [변기 물이 약하게 내려갈 때, 막힘과 탱크를 나눠 보기 | 배관닥터](https://draindoctor.co.kr/blog/%EB%B3%80%EA%B8%B0-%EB%AC%BC-%EC%95%BD%ED%95%98%EA%B2%8C-%EB%82%B4%EB%A0%A4%EA%B0%88-%EB%95%8C/)
@@ -83,8 +85,6 @@
 - [욕실 바닥 배수구 구조, 덮개 아래 컵과 트랩 | 배관닥터](https://draindoctor.co.kr/blog/%EC%9A%95%EC%8B%A4-%EB%B0%94%EB%8B%A5-%EB%B0%B0%EC%88%98%EA%B5%AC-%EA%B5%AC%EC%A1%B0/)
 - [하수구 냄새가 올라오는 세 가지 경로 | 배관닥터](https://draindoctor.co.kr/blog/%ED%95%98%EC%88%98%EA%B5%AC-%EB%83%84%EC%83%88-%EC%98%AC%EB%9D%BC%EC%98%A4%EB%8A%94-%EA%B2%BD%EB%A1%9C/)
 - [세탁실 배수구에 보풀과 세제가 쌓이는 이유 | 배관닥터](https://draindoctor.co.kr/blog/%EC%84%B8%ED%83%81%EC%8B%A4-%EB%B0%B0%EC%88%98%EA%B5%AC-%EB%B3%B4%ED%92%80-%EC%84%B8%EC%A0%9C/)
-- [세면대 폽업에 머리카락이 감기는 구조 | 배관닥터](https://draindoctor.co.kr/blog/%EC%84%B8%EB%A9%B4%EB%8C%80-%ED%8F%BD%EC%97%85-%EB%A8%B8%EB%A6%AC%EC%B9%B4%EB%9D%BD/)
-- [싱크대 수전에서 물이 새는 자리, 위와 아래를 나눠 보기 | 배관닥터](https://draindoctor.co.kr/blog/%EC%8B%B1%ED%81%AC%EB%8C%80-%EC%88%98%EC%A0%84-%EC%83%88%EB%8A%94-%EC%9E%90%EB%A6%AC/)
 
 ## 사이트맵
 - https://draindoctor.co.kr/sitemap.xml
