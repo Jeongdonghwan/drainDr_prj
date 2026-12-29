@@ -65,10 +65,11 @@
 - [원주 변기부속 물탱크 부속 바꾸고 수위 확인 | 배관닥터](https://draindoctor.co.kr/%EC%9B%90%EC%A3%BC-%EB%B3%80%EA%B8%B0%EB%B6%80%EC%86%8D/)
 
 ## 최근 글
-- [막힘 문의 전에 정리해 두면 좋은 다섯 가지 | 배관닥터](https://draindoctor.co.kr/blog/%EB%A7%89%ED%9E%98-%EB%AC%B8%EC%9D%98-%EC%A0%84-%EC%95%8C%EB%A0%A4%EC%A4%84-%EA%B2%83/)
-- [실내에서 안 풀리는 막힘, 작업 자리를 바깥으로 옮기는 경우 | 배관닥터](https://draindoctor.co.kr/blog/%EC%8B%A4%EB%82%B4%EC%97%90%EC%84%9C-%EC%95%88-%ED%92%80%EB%A6%B4-%EB%95%8C-%EB%B0%94%EA%B9%A5-%EC%9E%91%EC%97%85/)
+- [막힘 설비업체를 고를 때 물어볼 것 | 배관닥터](https://draindoctor.co.kr/blog/%EC%84%A4%EB%B9%84%EC%97%85%EC%B2%B4-%EA%B3%A0%EB%A5%B4%EB%8A%94-%EA%B8%B0%EC%A4%80/)
 - [물티슈가 변기에서 풀리지 않는 이유, 휴지와 다른 재질 | 배관닥터](https://draindoctor.co.kr/blog/%EB%AC%BC%ED%8B%B0%EC%8A%88-%EB%B3%80%EA%B8%B0-%ED%92%80%EB%A6%AC%EC%A7%80-%EC%95%8A%EB%8A%94-%EC%9D%B4%EC%9C%A0/)
 - [변기 물탱크 부속 구조, 물을 채우는 쪽과 내보내는 쪽 | 배관닥터](https://draindoctor.co.kr/blog/%EB%B3%80%EA%B8%B0-%EB%AC%BC%ED%83%B1%ED%81%AC-%EB%B6%80%EC%86%8D-%EA%B5%AC%EC%A1%B0/)
+- [막힘 문의 전에 정리해 두면 좋은 다섯 가지 | 배관닥터](https://draindoctor.co.kr/blog/%EB%A7%89%ED%9E%98-%EB%AC%B8%EC%9D%98-%EC%A0%84-%EC%95%8C%EB%A0%A4%EC%A4%84-%EA%B2%83/)
+- [실내에서 안 풀리는 막힘, 작업 자리를 바깥으로 옮기는 경우 | 배관닥터](https://draindoctor.co.kr/blog/%EC%8B%A4%EB%82%B4%EC%97%90%EC%84%9C-%EC%95%88-%ED%92%80%EB%A6%B4-%EB%95%8C-%EB%B0%94%EA%B9%A5-%EC%9E%91%EC%97%85/)
 - [석션·스케일링·고압세척, 배관 청소 방법을 고르는 기준 | 배관닥터](https://draindoctor.co.kr/blog/%EB%B0%B0%EA%B4%80-%EC%B2%AD%EC%86%8C-%EB%B0%A9%EB%B2%95-%EA%B3%A0%EB%A5%B4%EB%8A%94-%EA%B8%B0%EC%A4%80/)
 - [세면대와 욕실 바닥 배수가 함께 느려질 때 | 배관닥터](https://draindoctor.co.kr/blog/%EC%84%B8%EB%A9%B4%EB%8C%80-%EB%B0%94%EB%8B%A5-%EB%B0%B0%EC%88%98-%EB%8F%99%EC%8B%9C-%EC%A7%80%EC%97%B0/)
 - [음식물처리기를 떼고 일반 배수통으로 바꾸는 작업 | 배관닥터](https://draindoctor.co.kr/blog/%EC%9D%8C%EC%8B%9D%EB%AC%BC%EC%B2%98%EB%A6%AC%EA%B8%B0-%EB%B0%B0%EC%88%98%ED%86%B5-%EB%B3%80%EA%B2%BD/)
@@ -84,7 +85,6 @@
 - [식당 주방 트렌치와 싱크대 배관, 막히는 구간 | 배관닥터](https://draindoctor.co.kr/blog/%EC%8B%9D%EB%8B%B9-%EC%A3%BC%EB%B0%A9-%ED%8A%B8%EB%A0%8C%EC%B9%98-%EB%B0%B0%EA%B4%80/)
 - [공사 잔해와 시멘트가 배관에 들어가면 | 배관닥터](https://draindoctor.co.kr/blog/%EA%B3%B5%EC%82%AC-%EC%9E%94%ED%95%B4-%EC%8B%9C%EB%A9%98%ED%8A%B8-%EB%B0%B0%EA%B4%80/)
 - [오래된 건물 배관에 침전물이 쌓이는 과정 | 배관닥터](https://draindoctor.co.kr/blog/%EC%98%A4%EB%9E%98%EB%90%9C-%EA%B1%B4%EB%AC%BC-%EB%B0%B0%EA%B4%80-%EC%B9%A8%EC%A0%84%EB%AC%BC/)
-- [역류는 왜 낮은 배수구부터 생기나 | 배관닥터](https://draindoctor.co.kr/blog/%EB%82%AE%EC%9D%80-%EA%B3%B3%EB%B6%80%ED%84%B0-%EC%97%AD%EB%A5%98%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0/)
 
 ## 사이트맵
 - https://draindoctor.co.kr/sitemap.xml
